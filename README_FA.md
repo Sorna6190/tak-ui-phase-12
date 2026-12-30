@@ -10,6 +10,12 @@
 
 ---
 
+## دموی آنلاین
+
+🎉 **نسخهٔ نمایشی بدون نصب:** [https://sorna6190.github.io/tak-ui-phase-12/](https://sorna6190.github.io/tak-ui-phase-12/) — صفحهٔ ورودی دمو؛ از آنجا با «ورود به دموی کامل رابط» کل رابط در مرورگر باز می‌شود. بدون بک‌اند محلی، همهٔ ماژول‌ها فقط‌نمایشی‌اند.
+
+---
+
 ## فهرست
 
 - [این بسته چیست؟](#این-بسته-چیست)
@@ -165,6 +171,7 @@ if (recTab.textContent !== recLabel) recTab.textContent = recLabel;
 
 | فایل | محتوا |
 |---|---|
+|  | صفحهٔ ورودی دموی GitHub Pages |
 | `START_HERE_FA.md` | نقطهٔ شروع و نمای کلی بسته |
 | `API_DATA_MAPPING_ACTUAL_FA.md` | مسیرها و فیلدهای واقعی استفاده‌شده |
 | `API_DATA_MAPPING_TEMPLATE_FA.md` | قالب نگاشت برای APIهای بعدی |
