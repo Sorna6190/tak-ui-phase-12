@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAK HOLDING OS — دموی آنلاین فاز ۱۲</title>
+<style>
+  :root{--tak-ink:#101623;--tak-panel:#161d2e;--tak-line:#2a3350;--tak-gold:#d9a441;--tak-blue:#4f7cff;--tak-ok:#2fae7d;--tak-warn:#e0a63a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:linear-gradient(160deg,#0b101c 0%,#101623 55%,#131b2e 100%);color:#e8ecf6;font-family:Vazirmatn,Tahoma,'Segoe UI',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .card{max-width:860px;width:100%;background:var(--tak-panel);border:1px solid var(--tak-line);border-radius:18px;padding:40px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45);}
+  .emblem{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--tak-gold);letter-spacing:0;margin-bottom:14px;}
+  .emblem::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--tak-gold);display:inline-block;}
+  h1{font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.5;margin-bottom:10px;}
+  p.sub{color:#9aa7c4;font-size:15px;line-height:2;margin-bottom:26px;}
+  .pill{display:inline-block;background:#1d2740;border:1px solid var(--tak-line);color:#c7d2ec;border-radius:999px;padding:5px 14px;font-size:12.5px;margin:0 0 10px 6px;}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;}
+  a.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;border-radius:12px;padding:13px 26px;transition:filter .15s;}
+  a.btn:hover{filter:brightness(1.15);}
+  .primary{background:var(--tak-blue);color:#fff;}
+  .ghost{background:transparent;color:#c7d2ec;border:1px solid var(--tak-line);}
+  .note{margin-top:28px;border-top:1px solid var(--tak-line);padding-top:20px;color:#9aa7c4;font-size:13.5px;line-height:2.1;}
+  .note b{color:#c7d2ec;}
+  code{background:#1d2740;border:1px solid var(--tak-line);border-radius:6px;padding:2px 8px;font-size:12.5px;color:#ffd98a;direction:ltr;display:inline-block;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0 6px;}
+  .mod{background:#1a2238;border:1px solid var(--tak-line);border-radius:10px;padding:12px 14px;font-size:13px;color:#c7d2ec;}
+  .mod b{color:#e8ecf6;display:block;margin-bottom:3px;font-size:13.5px;}
+  @media(max-width:600px){.card{padding:26px 20px;}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="emblem">هلدینگ صنعتی و بازرگانی تَک</div>
+  <h1>TAK HOLDING OS — فاز ۱۲<br>دموی آنلاین رابط کاربری</h1>
+  <p class="sub">این صفحهٔ دمو برای GitHub Pages است. رابط کامل هلدینگ (پنل مرکزی، ۴ زیرمجموعه، ۳ برند و ماژول مدیریت سرنخ‌ها) به‌صورت فقط‌نمایشی از همین آدرس قابل مشاهده است — بدون نیاز به نصب یا اجرای سرور.</p>
+  <div>
+    <span class="pill">فاز ۱۲ — API pilot</span>
+    <span class="pill">فقط‌خواندنی</span>
+    <span class="pill">بدون وابستگی</span>
+    <span class="pill">فارسی · RTL · وزیرمتن</span>
+  </div>
+  <div class="grid">
+    <div class="mod"><b>پنل مرکزی هلدینگ</b>نمای سازمان مادر و ۴ زیرمجموعه</div>
+    <div class="mod"><b>مدیریت سرنخ‌ها</b>نمای کلی، گردش کار، گزارش‌ها</div>
+    <div class="mod"><b>هوش جغرافیایی</b>KPI و پراکندگی سرنخ‌ها</div>
+    <div class="mod"><b>مرکز تماس</b>نمای عملیات تلفنی</div>
+  </div>
+  <div class="actions">
+    <a class="btn primary" href="./index.html">▶ ورود به دموی کامل رابط</a>
+    <a class="btn ghost" href="https://github.com/Sorna6190/tak-ui-phase-12">مخزن GitHub</a>
+  </div>
+  <div class="note">
+    <b>راهنمای اتصال زنده:</b> لایهٔ API به‌طور پیش‌فرض به <code>http://127.0.0.1:4001</code> (بک‌اند محلی TAK-SuperSite) وصل می‌شود؛ از صفحهٔ دمو با کلیک روی «◉ اتصال به بک‌اند» می‌توانی آدرس را بررسی و وارد شوی. بدون بک‌اند محلی، همهٔ ماژول‌ها در حالت نمایشی می‌مانند و هیچ داده‌ای از اینترنت خوانده نمی‌شود.<br>
+    <b>حریم خصوصی:</b> توکن فقط در حافظهٔ صفحه نگه داشته می‌شود و به هیچ سروری جز آدرس API که خودت وارد می‌کنی ارسال نمی‌گردد.
+  </div>
+</main>
+</body>
+</html>
