@@ -9,3 +9,6 @@ tak-api-config.js
 # --- OS noise ---
 Thumbs.db
 Desktop.ini
+
+# --- npm pack tarballs (attached to GitHub Releases, not committed) ---
+*.tgz

@@ -86,9 +86,25 @@ TAK_UI_PHASE_12/
 - CORSِ API مبدأ `http://127.0.0.1:5180` را مجاز کرده باشد.
 - حساب کاربری معتبر TAK در همان API وجود داشته باشد.
 
+### نصب از طریق npm
+
+پکیج را می‌توان بدون clone مستقیم با `npm` نصب کرد (فایل `.tgz` استاندارد npm روی صفحهٔ [Releases](https://github.com/Sorna6190/tak-ui-phase-12/releases/tag/v1.0.0) میزبان است):
+
+```bash
+npm install https://github.com/Sorna6190/tak-ui-phase-12/releases/download/v1.0.0/sorna6190-tak-ui-phase-12-1.0.0.tgz
+```
+
+سپس سرور رابط را اجرا کن:
+
+```bash
+npx tak-ui-phase-12        # → http://127.0.0.1:5180
+```
+
+> اکانت npm برای این روش لازم نیست؛ نصب مستقیم از GitHub Release انجام می‌شود. پکیج در npmjs.org هنوز منتشر نشده است — به‌محض افزودن secret با نام `NPM_TOKEN` در تنظیمات مخزن، ورک‌فلوی [`.github/workflows/npm-publish.yml`](.github/workflows/npm-publish.yml) نسخه‌های بعدی (با تگ `v*`) را خودکار روی npmjs منتشر می‌کند.
+
 ### اجرای رابط
 
-۱. این مخزن را clone کن:
+۱. این مخزن را clone کن (یا از روش npm بالا استفاده کن):
 
 ```bash
 git clone https://github.com/Sorna6190/tak-ui-phase-12.git
