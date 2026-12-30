@@ -1,0 +1,69 @@
+{
+  "name": "@sorna6190/tak-ui-phase-12",
+  "version": "1.0.0",
+  "description": "TAK HOLDING OS Phase-12 UI package — dependency-free single-file RTL dashboard for the TAK holding (4 units, 3 brands) with a read-only live API layer for TAK-SuperSite. Persian UI (Vazirmatn), zero runtime deps.",
+  "keywords": [
+    "tak",
+    "holding",
+    "dashboard",
+    "rtl",
+    "persian",
+    "farsi",
+    "vazirmatn",
+    "crm",
+    "leads",
+    "single-file",
+    "no-dependencies"
+  ],
+  "license": "UNLICENSED",
+  "private": false,
+  "author": "TAK Holding (Sorna6190)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sorna6190/tak-ui-phase-12.git"
+  },
+  "homepage": "https://sorna6190.github.io/tak-ui-phase-12/",
+  "bugs": {
+    "url": "https://github.com/Sorna6190/tak-ui-phase-12/issues"
+  },
+  "type": "module",
+  "main": "tak-api-integration.js",
+  "bin": {
+    "tak-ui-phase-12": "serve-ui.mjs"
+  },
+  "files": [
+    "index.html",
+    "demo.html",
+    "tak-api-integration.js",
+    "tak-api-config.example.js",
+    "serve-ui.mjs",
+    "assets/",
+    "source-panels/",
+    "README_FA.md",
+    "API_DATA_MAPPING_ACTUAL_FA.md",
+    "API_DATA_MAPPING_TEMPLATE_FA.md",
+    "API_GAP_REGISTER_FA.md",
+    "BACKEND_INTEGRATION_READINESS_FA.md",
+    "BUILD_REPORT_FA.md",
+    "CHANGELOG_FA.md",
+    "DESIGN_SPEC_FA.md",
+    "SECURITY_AND_SCOPE_FA.md",
+    "START_HERE_FA.md",
+    "TEST_REPORT_FA.md",
+    "TYPOGRAPHY_TOKENS_FA.md",
+    "VERTICAL_SLICE_ACCEPTANCE_FA.md",
+    "SUPER_PROMPT_REFERENCES/",
+    "RUN_TAK_UI_PHASE_12.bat",
+    "OPEN_TAK_PANEL.bat"
+  ],
+  "scripts": {
+    "start": "node serve-ui.mjs",
+    "postinstall": "node -e \"console.log('TAK UI Phase-12 installed. Run: npx tak-ui-phase-12  →  http://127.0.0.1:5180')\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
