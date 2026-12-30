@@ -1,0 +1,11 @@
+# --- runtime/local artifacts (never commit) ---
+ui-server.log
+*.log
+node_modules/
+
+# --- local API config (copy tak-api-config.example.js instead) ---
+tak-api-config.js
+
+# --- OS noise ---
+Thumbs.db
+Desktop.ini
