@@ -100,20 +100,21 @@ npm install @sorna6190/tak-ui-phase-12
 npx tak-ui-phase-12        # → http://127.0.0.1:5180
 ```
 
-> نسخهٔ فعلی: [`1.0.2`](https://www.npmjs.com/package/@sorna6190/tak-ui-phase-12/v/1.0.2). انتشار بعدی خودکار است — ورک‌فلوی [`.github/workflows/npm-publish.yml`](.github/workflows/npm-publish.yml) با هر تگ `v*` پکیج را روی npm منتشر می‌کند.
+> نسخهٔ فعلی: [`1.0.4`](https://www.npmjs.com/package/@sorna6190/tak-ui-phase-12/v/1.0.4). انتشار خودکار است — ورک‌فلوی [`.github/workflows/npm-publish.yml`](.github/workflows/npm-publish.yml) با هر تگ `v*` پکیج را روی npm منتشر می‌کند.
 
 ### انتشار خودکار با OIDC + Provenance (Sigstore)
 
-از نسخهٔ ۱.۰.۲ به بعد، انتشار از طریق ورک‌فلوی GitHub Actions انجام می‌شود و هر نسخه **امضای زنجیرهٔ تأمین (provenance)** دارد:
+از نسخهٔ ۱.۰.۴ انتشار با **npm Trusted Publishing** انجام می‌شود و هر نسخه **امضای زنجیرهٔ تأمین (provenance)** دارد:
 
-- **OIDC (Trusted Publishing):** ورک‌فلو با دسترسی `permissions: id-token: write` هویت خود را به npm معرفی می‌کند — امضای provenance با هویت runner صادر می‌شود و حتی با انقضای توکن هم اعتبار امضا باقی می‌ماند.
-- **`npm publish --provenance`:** هر نسخه یک گواهی‌نامهٔ Sigstore می‌گیرد که منبع (repo، commit و ورک‌فلو) را ثبت می‌کند؛ در صفحهٔ npm با نشان «Published via GitHub Actions» و لینک [transparency log](https://search.sigstore.dev/) نمایش داده می‌شود.
-- **`NPM_TOKEN`:** توکن granular فقط برای احراز هویت publish لازم است (انقضا: ۲۰۲۶-۰۳-۳۱). بدون آن، ورک‌فلو با warning از publish عبور می‌کند.
+- **بدون توکن:** ورک‌فلو با دسترسی `permissions: id-token: write` و GitHub Actions OIDC هویت خود را به npm اثبات می‌کند. برای انتشار به `NPM_TOKEN` یا دیگر npm secret نیازی نیست.
+- **اتصال محدود و مشخص:** Trusted Publisher روی npm فقط به مخزن `Sorna6190/tak-ui-phase-12` و ورک‌فلوی `npm-publish.yml` اعتماد دارد.
+- **`npm publish --provenance`:** هر نسخه گواهی‌نامهٔ Sigstore می‌گیرد که repo، commit و ورک‌فلو را ثبت می‌کند؛ نشان «Published via GitHub Actions» و لینک transparency log در npm نمایش داده می‌شود.
+- **انتشار امن:** حساب npm دارای 2FA است و انتشار خودکار به انقضای توکن وابسته نیست.
 
-**نصب جایگزین بدون registry** (اگر npm در دسترس نیست) — فایل `.tgz` روی [Releases](https://github.com/Sorna6190/tak-ui-phase-12/releases/tag/v1.0.2) موجود است:
+**نصب جایگزین بدون registry** (اگر npm در دسترس نیست) — فایل `.tgz` روی [Releases](https://github.com/Sorna6190/tak-ui-phase-12/releases/tag/v1.0.4) موجود است:
 
 ```bash
-npm install https://github.com/Sorna6190/tak-ui-phase-12/releases/download/v1.0.2/sorna6190-tak-ui-phase-12-1.0.2.tgz
+npm install https://github.com/Sorna6190/tak-ui-phase-12/releases/download/v1.0.4/sorna6190-tak-ui-phase-12-1.0.4.tgz
 ```
 
 ### اجرای رابط

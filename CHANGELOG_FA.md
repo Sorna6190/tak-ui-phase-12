@@ -1,5 +1,17 @@
 # تغییرات فاز ۱۲
 
+## v1.0.4 — انتشار بدون توکن با Trusted Publisher (۲۰۲۶-۱۲-۳۱)
+
+- فعال‌سازی 2FA حساب npm با passkey و ثبت Trusted Publisher برای مخزن `Sorna6190/tak-ui-phase-12` و ورک‌فلوی `npm-publish.yml`.
+- حذف کامل `NPM_TOKEN`، `NODE_AUTH_TOKEN` و ارجاع به secrets از ورک‌فلوی انتشار.
+- انتشار با GitHub Actions OIDC و `npm publish --provenance`؛ بدون توکن npm یا وابستگی به تاریخ انقضای توکن.
+- ارتقای runner به Node.js 24 و npm 11 برای پشتیبانی از Trusted Publishing.
+
+## v1.0.3 — انتشار با توکن و Provenance (۲۰۲۶-۱۲-۳۱)
+
+- انتشار موفق روی npm با provenance و گواهی‌های Sigstore/SLSA.
+- حفظ موقت `NPM_TOKEN` تا تکمیل ثبت Trusted Publisher؛ نسخهٔ آزمایشی OIDC بدون اتصال Trust منتشر نشد.
+
 ## v1.0.2 — OIDC + Provenance (۲۰۲۶-۱۲-۳۱)
 
 - ورک‌فلو به OIDC مهاجرت کرد: `permissions: id-token: write` برای Trusted Publishing.
