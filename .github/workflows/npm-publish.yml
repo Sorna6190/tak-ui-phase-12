@@ -1,10 +1,12 @@
 name: Publish to npm
 
 # Publishes @sorna6190/tak-ui-phase-12 to registry.npmjs.org on version
-# tags (v*) using npm Trusted Publishing (OIDC) — NO token required.
-# The id-token permission lets the runner mint a short-lived OIDC token
-# that npm verifies against the trusted publisher configuration on
-# npmjs.com (repo: Sorna6190/tak-ui-phase-12, workflow: npm-publish.yml).
+# tags (v*), authenticated with the NPM_TOKEN repository secret and
+# signed with npm provenance (Sigstore + GitHub Actions OIDC).
+#
+# The id-token permission is required for --provenance attestation.
+# Token-less Trusted Publishing is not enabled on npmjs.com for this
+# package, so NODE_AUTH_TOKEN stays the auth mechanism.
 #
 # Manual run: Actions → Publish to npm → Run workflow (dry_run by default).
 
@@ -21,7 +23,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write   # OIDC — required for Trusted Publishing + provenance
+  id-token: write   # required for npm provenance attestation
 
 jobs:
   publish:
@@ -35,6 +37,19 @@ jobs:
         with:
           node-version: 20
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Check NPM_TOKEN secret
+        id: token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::NPM_TOKEN secret is not configured — cannot publish."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Verify package version matches the tag
         if: github.event_name == 'push'
@@ -50,7 +65,11 @@ jobs:
       - name: Publish (dry run)
         if: github.event_name == 'workflow_dispatch' && inputs.dry_run
         run: npm publish --access public --provenance --dry-run
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
         run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
