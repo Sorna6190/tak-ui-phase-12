@@ -4,7 +4,7 @@
 
 رابط کاربری تک‌فایلی و بدون وابستگی برای هلدینگ صنعتی و بازرگانی تَک — پنل مرکزی، ۴ زیرمجموعه و ۳ برند — به‌همراه لایه اتصال فقط‌خواندنی به APIهای تأییدشدهٔ `TAK-SuperSite`.
 
-[![Phase](https://img.shields.io/badge/phase-12%20(API%20pilot)-blue)](#) [![License](https://img.shields.io/badge/use-restricted%20(internal)-orange)](#) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20any%20OS%20with%20Node-green)](#) [![Deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen)]()
+[![Phase](https://img.shields.io/badge/phase-12%20(API%20pilot)-blue)](#) [![npm](https://img.shields.io/badge/npm-%40sorna6190%2Ftak--ui--phase--12-cb3837)](https://www.npmjs.com/package/@sorna6190/tak-ui-phase-12) [![License](https://img.shields.io/badge/use-restricted%20(internal)-orange)](#) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20any%20OS%20with%20Node-green)](#) [![Deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen)]()
 
 </div>
 
@@ -88,10 +88,10 @@ TAK_UI_PHASE_12/
 
 ### نصب از طریق npm
 
-پکیج را می‌توان بدون clone مستقیم با `npm` نصب کرد (فایل `.tgz` استاندارد npm روی صفحهٔ [Releases](https://github.com/Sorna6190/tak-ui-phase-12/releases/tag/v1.0.0) میزبان است):
+پکیج روی [npmjs.org](https://www.npmjs.com/package/@sorna6190/tak-ui-phase-12) منتشر شده است — نصب رسمی و کوتاه‌ترین مسیر:
 
 ```bash
-npm install https://github.com/Sorna6190/tak-ui-phase-12/releases/download/v1.0.0/sorna6190-tak-ui-phase-12-1.0.0.tgz
+npm install @sorna6190/tak-ui-phase-12
 ```
 
 سپس سرور رابط را اجرا کن:
@@ -100,7 +100,13 @@ npm install https://github.com/Sorna6190/tak-ui-phase-12/releases/download/v1.0.
 npx tak-ui-phase-12        # → http://127.0.0.1:5180
 ```
 
-> اکانت npm برای این روش لازم نیست؛ نصب مستقیم از GitHub Release انجام می‌شود. پکیج در npmjs.org هنوز منتشر نشده است — به‌محض افزودن secret با نام `NPM_TOKEN` در تنظیمات مخزن، ورک‌فلوی [`.github/workflows/npm-publish.yml`](.github/workflows/npm-publish.yml) نسخه‌های بعدی (با تگ `v*`) را خودکار روی npmjs منتشر می‌کند.
+> نسخهٔ فعلی: [`1.0.1`](https://www.npmjs.com/package/@sorna6190/tak-ui-phase-12/v/1.0.1). انتشار بعدی خودکار است — ورک‌فلوی [`.github/workflows/npm-publish.yml`](.github/workflows/npm-publish.yml) با هر تگ `v*` و secret `NPM_TOKEN` پکیج را روی npm منتشر می‌کند.
+
+**نصب جایگزین بدون registry** (اگر npm در دسترس نیست) — فایل `.tgz` روی [Releases](https://github.com/Sorna6190/tak-ui-phase-12/releases/tag/v1.0.1) موجود است:
+
+```bash
+npm install https://github.com/Sorna6190/tak-ui-phase-12/releases/download/v1.0.1/sorna6190-tak-ui-phase-12-1.0.1.tgz
+```
 
 ### اجرای رابط
 

@@ -1,5 +1,11 @@
 # تغییرات فاز ۱۲
 
+## v1.0.1 — انتشار رسمی روی npm (۲۰۲۶-۱۲-۳۱)
+
+- افزودن shebang `#!/usr/bin/env node` به `serve-ui.mjs` تا `npx tak-ui-phase-12` روی ویندوز درست کار کند.
+- انتشار پکیج روی npmjs: `@sorna6190/tak-ui-phase-12` (لینک: npmjs.com/package/@sorna6190/tak-ui-phase-12).
+- ورک‌فلو `npm-publish.yml` فعال شد — با تگ `v*` و secret `NPM_TOKEN`، انتشار خودکار.
+
 - اتصال واقعی ورود TAK با `POST /api/auth/login` و تأیید نشست با `GET /api/auth/me`.
 - بررسی سلامت و آمادگی با `/health` و `/ready`.
 - اتصال فقط‌خواندنی کاتالوگ ARSHIA به `/api/arshia/bootstrap`, `/categories`, `/products`.
