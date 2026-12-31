@@ -1,6 +1,6 @@
 {
   "name": "@sorna6190/tak-ui-phase-12",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "TAK HOLDING OS Phase-12 UI package — dependency-free single-file RTL dashboard for the TAK holding (4 units, 3 brands) with a read-only live API layer for TAK-SuperSite. Persian UI (Vazirmatn), zero runtime deps.",
   "keywords": [
     "tak",

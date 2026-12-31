@@ -1,9 +1,10 @@
 name: Publish to npm
 
-# Publishes the package to registry.npmjs.org on version tags (v*).
-# Requires a repository secret named NPM_TOKEN (npm "Automation" or
-# "Granular → Publish" token). Without the secret the publish step is
-# skipped with a warning instead of failing the tag build.
+# Publishes @sorna6190/tak-ui-phase-12 to registry.npmjs.org on version
+# tags (v*) using npm Trusted Publishing (OIDC) — NO token required.
+# The id-token permission lets the runner mint a short-lived OIDC token
+# that npm verifies against the trusted publisher configuration on
+# npmjs.com (repo: Sorna6190/tak-ui-phase-12, workflow: npm-publish.yml).
 #
 # Manual run: Actions → Publish to npm → Run workflow (dry_run by default).
 
@@ -20,7 +21,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write   # required for npm OIDC trusted publishing + provenance
+  id-token: write   # OIDC — required for Trusted Publishing + provenance
 
 jobs:
   publish:
@@ -35,20 +36,8 @@ jobs:
           node-version: 20
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Check NPM_TOKEN secret
-        id: token
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::warning::NPM_TOKEN secret is not configured — skipping publish."
-            echo "present=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Verify package version matches the tag
-        if: steps.token.outputs.present == 'true' && github.event_name == 'push'
+        if: github.event_name == 'push'
         run: |
           PKG_VERSION=$(node -p "require('./package.json').version")
           TAG_VERSION="${GITHUB_REF_NAME#v}"
@@ -59,13 +48,9 @@ jobs:
           fi
 
       - name: Publish (dry run)
-        if: steps.token.outputs.present == 'true' && (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
         run: npm publish --access public --provenance --dry-run
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish
-        if: steps.token.outputs.present == 'true' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
         run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
