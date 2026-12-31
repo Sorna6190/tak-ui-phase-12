@@ -1,5 +1,11 @@
 # تغییرات فاز ۱۲
 
+## v1.0.2 — OIDC + Provenance (۲۰۲۶-۱۲-۳۱)
+
+- ورک‌فلو به OIDC مهاجرت کرد: `permissions: id-token: write` برای Trusted Publishing.
+- `npm publish --provenance` — هر نسخه امضای زنجیرهٔ تأمین Sigstore می‌گیرد (transparency log: search.sigstore.dev).
+- توکن granular همچنان برای احراز هویت publish لازم است (انقضا ۲۰۲۶-۰۳-۳۱).
+
 ## v1.0.1 — انتشار رسمی روی npm (۲۰۲۶-۱۲-۳۱)
 
 - افزودن shebang `#!/usr/bin/env node` به `serve-ui.mjs` تا `npx tak-ui-phase-12` روی ویندوز درست کار کند.

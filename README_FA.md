@@ -4,7 +4,7 @@
 
 رابط کاربری تک‌فایلی و بدون وابستگی برای هلدینگ صنعتی و بازرگانی تَک — پنل مرکزی، ۴ زیرمجموعه و ۳ برند — به‌همراه لایه اتصال فقط‌خواندنی به APIهای تأییدشدهٔ `TAK-SuperSite`.
 
-[![Phase](https://img.shields.io/badge/phase-12%20(API%20pilot)-blue)](#) [![npm](https://img.shields.io/badge/npm-%40sorna6190%2Ftak--ui--phase--12-cb3837)](https://www.npmjs.com/package/@sorna6190/tak-ui-phase-12) [![License](https://img.shields.io/badge/use-restricted%20(internal)-orange)](#) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20any%20OS%20with%20Node-green)](#) [![Deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen)]()
+[![Phase](https://img.shields.io/badge/phase-12%20(API%20pilot)-blue)](#) [![npm](https://img.shields.io/badge/npm-%40sorna6190%2Ftak--ui--phase--12-cb3837)](https://www.npmjs.com/package/@sorna6190/tak-ui-phase-12) [![Provenance](https://img.shields.io/badge/provenance-Sigstore%20%2B%20OIDC-blueviolet)](https://github.com/Sorna6190/tak-ui-phase-12/blob/main/.github/workflows/npm-publish.yml) [![License](https://img.shields.io/badge/use-restricted%20(internal)-orange)](#) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20any%20OS%20with%20Node-green)](#) [![Deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen)]()
 
 </div>
 
@@ -100,12 +100,20 @@ npm install @sorna6190/tak-ui-phase-12
 npx tak-ui-phase-12        # → http://127.0.0.1:5180
 ```
 
-> نسخهٔ فعلی: [`1.0.1`](https://www.npmjs.com/package/@sorna6190/tak-ui-phase-12/v/1.0.1). انتشار بعدی خودکار است — ورک‌فلوی [`.github/workflows/npm-publish.yml`](.github/workflows/npm-publish.yml) با هر تگ `v*` و secret `NPM_TOKEN` پکیج را روی npm منتشر می‌کند.
+> نسخهٔ فعلی: [`1.0.2`](https://www.npmjs.com/package/@sorna6190/tak-ui-phase-12/v/1.0.2). انتشار بعدی خودکار است — ورک‌فلوی [`.github/workflows/npm-publish.yml`](.github/workflows/npm-publish.yml) با هر تگ `v*` پکیج را روی npm منتشر می‌کند.
 
-**نصب جایگزین بدون registry** (اگر npm در دسترس نیست) — فایل `.tgz` روی [Releases](https://github.com/Sorna6190/tak-ui-phase-12/releases/tag/v1.0.1) موجود است:
+### انتشار خودکار با OIDC + Provenance (Sigstore)
+
+از نسخهٔ ۱.۰.۲ به بعد، انتشار از طریق ورک‌فلوی GitHub Actions انجام می‌شود و هر نسخه **امضای زنجیرهٔ تأمین (provenance)** دارد:
+
+- **OIDC (Trusted Publishing):** ورک‌فلو با دسترسی `permissions: id-token: write` هویت خود را به npm معرفی می‌کند — امضای provenance با هویت runner صادر می‌شود و حتی با انقضای توکن هم اعتبار امضا باقی می‌ماند.
+- **`npm publish --provenance`:** هر نسخه یک گواهی‌نامهٔ Sigstore می‌گیرد که منبع (repo، commit و ورک‌فلو) را ثبت می‌کند؛ در صفحهٔ npm با نشان «Published via GitHub Actions» و لینک [transparency log](https://search.sigstore.dev/) نمایش داده می‌شود.
+- **`NPM_TOKEN`:** توکن granular فقط برای احراز هویت publish لازم است (انقضا: ۲۰۲۶-۰۳-۳۱). بدون آن، ورک‌فلو با warning از publish عبور می‌کند.
+
+**نصب جایگزین بدون registry** (اگر npm در دسترس نیست) — فایل `.tgz` روی [Releases](https://github.com/Sorna6190/tak-ui-phase-12/releases/tag/v1.0.2) موجود است:
 
 ```bash
-npm install https://github.com/Sorna6190/tak-ui-phase-12/releases/download/v1.0.1/sorna6190-tak-ui-phase-12-1.0.1.tgz
+npm install https://github.com/Sorna6190/tak-ui-phase-12/releases/download/v1.0.2/sorna6190-tak-ui-phase-12-1.0.2.tgz
 ```
 
 ### اجرای رابط
