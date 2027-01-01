@@ -29,7 +29,7 @@
 |---|---|---|---|
 | GET | `/api/arshia/bootstrap` | ندارد | `scope`, `categories`, `stats.totalProducts`, `stats.activeProducts`, `stats.categoriesCount` |
 | GET | `/api/arshia/categories` | ندارد | `items[].id`, `items[].nameFa`, `items[].code`, `items[].productCount` |
-| GET | `/api/arshia/products` | `page`, `pageSize`, `q`, `category_id`, `is_active` | `items`, `total`, `page`, `pageSize` |
+| GET | `/api/arshia/products` | `page`, `pageSize`, `q`, `category_id`, `is_active` | `items`, `total`, `page`, `pageSize` (تعداد صفحات در UI از `Math.ceil(total / pageSize)` محاسبه می‌شود؛ API فیلد `pages` برنمی‌گرداند.) |
 
 فیلدهای محصول در رابط:
 `nameFa`, `sku`, `categoryNameFa`, `barcode`, `packSize`, `unitOfMeasure`, `minEffectivePriceIrr`, `isActive`.
