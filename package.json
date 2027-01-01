@@ -35,6 +35,7 @@
     "index.html",
     "demo.html",
     "tak-api-integration.js",
+    "tak-api-contract.mjs",
     "tak-api-config.example.js",
     "serve-ui.mjs",
     "assets/",
@@ -58,7 +59,9 @@
   ],
   "scripts": {
     "start": "node serve-ui.mjs",
-    "postinstall": "node -e \"console.log('TAK UI Phase-12 installed. Run: npx tak-ui-phase-12  →  http://127.0.0.1:5180')\""
+    "postinstall": "node -e \"console.log('TAK UI Phase-12 installed. Run: npx tak-ui-phase-12  →  http://127.0.0.1:5180')\"",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check tak-api-contract.mjs && node --check tak-api-integration.js && node --check serve-ui.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -1,0 +1,27 @@
+name: UI contract checks
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run API contract tests
+        run: npm test
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Validate publish package contents
+        run: npm pack --dry-run
