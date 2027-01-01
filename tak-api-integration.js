@@ -149,9 +149,11 @@
         const category=$('#takArshiaCategory');
         if(category)category.innerHTML='<option value="">همه دسته‌ها</option>'+state.arshiaCategories.map(c=>`<option value="${esc(c.id)}" ${f.categoryId===c.id?'selected':''}>${esc(c.nameFa)}</option>`).join('');
       }
-      const result=await api('/api/arshia/products',{q:f.q,category_id:f.categoryId,is_active:f.isActive,page:f.page,pageSize:f.pageSize});
+      const contract=await import('./tak-api-contract.mjs');
+      const result=await api('/api/arshia/products',{query:contract.toQueryParams({q:f.q,category_id:f.categoryId,is_active:f.isActive,page:f.page,pageSize:f.pageSize})});
       if(seq!==state.seq)return;
       const items=Array.isArray(result?.items)?result.items:[];
+      const pagination=contract.getPagination(result,f.pageSize);
       const stats=state.arshiaBootstrap?.stats;
       const prices=items.map(i=>i.minEffectivePriceIrr).filter(v=>v!==null&&v!==undefined);
       box.innerHTML=`<div class="tak-live-kpis" style="margin-bottom:12px">
@@ -163,7 +165,7 @@
       <div class="tak-live-table-wrap"><table class="tak-live-table"><thead><tr><th>محصول</th><th>SKU</th><th>دسته</th><th>بارکد</th><th>بسته‌بندی</th><th>واحد</th><th>حداقل قیمت مؤثر</th><th>وضعیت</th></tr></thead><tbody>
       ${items.length?items.map(i=>`<tr><td><b>${esc(i.nameFa)}</b></td><td dir="ltr">${esc(i.sku)}</td><td>${esc(i.categoryNameFa)}</td><td dir="ltr">${esc(i.barcode||'—')}</td><td>${esc(i.packSize||'—')}</td><td>${esc(i.unitOfMeasure||'—')}</td><td>${i.minEffectivePriceIrr==null?'—':nfmt(i.minEffectivePriceIrr)+' ریال'}</td><td>${i.isActive?'فعال':'غیرفعال'}</td></tr>`).join(''):`<tr><td colspan="8"><div class="tak-live-empty">برای این فیلتر محصولی یافت نشد.</div></td></tr>`}
       </tbody></table></div>
-      <div class="tak-live-pagination"><span>کل نتایج: ${nfmt(result.total)} · صفحه ${nfmt(result.page)} از ${nfmt(result.pages)}</span><div><button type="button" data-arshia-page="${Math.max(1,f.page-1)}" ${f.page<=1?'disabled':''}>قبلی</button> <button type="button" data-arshia-page="${f.page+1}" ${f.page>=Number(result.pages||1)?'disabled':''}>بعدی</button></div></div>
+      <div class="tak-live-pagination"><span>کل نتایج: ${nfmt(result.total)} · صفحه ${nfmt(pagination.page)} از ${nfmt(pagination.pages)}</span><div><button type="button" data-arshia-page="${Math.max(1,pagination.page-1)}" ${pagination.page<=1?'disabled':''}>قبلی</button> <button type="button" data-arshia-page="${pagination.page+1}" ${pagination.page>=pagination.pages?'disabled':''}>بعدی</button></div></div>
       <div class="tak-live-note">قیمت‌ها عیناً با واحد IRR از API نمایش داده می‌شوند؛ تبدیل به تومان انجام نشده است. این صفحه فقط‌خواندنی است و هیچ تغییری در محصول یا قیمت ثبت نمی‌کند.</div>`;
     }catch(error){if(seq!==state.seq)return;box.innerHTML=renderApiError(error);}
   }
